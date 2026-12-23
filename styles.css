@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #302217;
+  background: #d9c0a7;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+.scenery {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(180deg, rgba(245,232,212,.21) 0%, rgba(248,228,201,.50) 25%, rgba(248,229,204,.54) 55%, rgba(245,223,189,.10) 75%, transparent 87%), url('sunrise.webp');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-color: #d9c0a7;
+}
+main {
+  min-height: 80vh;
+  min-height: 80svh;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: max(3.5rem, env(safe-area-inset-top)) 1.5rem 7rem;
+}
+.scripture { max-width: 43rem; width: 100%; text-align: center; }
+.cross {
+  display: block;
+  position: relative;
+  margin: 0 auto clamp(1.75rem, 5vh, 3.5rem);
+  width: 2.1rem;
+  height: 3rem;
+  color: #674529;
+  filter: drop-shadow(0 1px 0 rgba(255,245,225,.6));
+}
+.cross::before, .cross::after {
+  content: '';
+  position: absolute;
+  background-color: currentColor;
+  border-radius: .15rem;
+}
+.cross::before { width: .23rem; height: 100%; top: 0; left: calc(50% - .115rem); }
+.cross::after { width: 100%; height: .23rem; left: 0; top: 29%; }
+blockquote {
+  margin: 0;
+  font-size: clamp(1.9rem, 7vw, 3.3rem);
+  line-height: 1.32;
+  font-weight: normal;
+  letter-spacing: -.025em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  text-shadow: 0 1px 8px #fcead1, 0 1px 15px #fcead1;
+}
+blockquote[data-length="medium"] { font-size: clamp(1.65rem, 5.6vw, 2.75rem); line-height: 1.44; }
+blockquote[data-length="long"] { font-size: clamp(1.35rem, 4.6vw, 2.15rem); line-height: 1.52; }
+blockquote[data-length="very-long"] { font-size: clamp(1.2rem, 4.4vw, 1.8rem); line-height: 1.56; }
+.rule {
+  width: 5rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #9c6a40, transparent);
+  margin: clamp(1.45rem, 3.6vh, 2.5rem) auto 1.2rem;
+}
+#reference {
+  margin: 0;
+  font-size: clamp(.95rem, 3.9vw, 1.2rem);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-weight: 600;
+  text-shadow: 0 1px 8px #fcead1, 0 1px 15px #fcead1;
+}
+footer {
+  padding: 1rem 1rem max(1.25rem, env(safe-area-inset-bottom));
+  text-align: center;
+  color: #fff5e6;
+  font-size: .83rem;
+  line-height: 1.45;
+  text-shadow: 0 1px 4px #211913, 0 1px 8px #211913;
+}
+button {
+  font: inherit;
+  color: #302217;
+  background: #f9ead4;
+  border: 1px solid #876346;
+  border-radius: .25rem;
+  padding: .75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+button:focus-visible { outline: 3px solid #302217; outline-offset: 4px; }
+.noscript { text-align:center; padding: 1rem; background: #f9ead4; }
+[hidden] { display: none !important; }
+@media (min-aspect-ratio: 5/6) {
+  .scenery { background-position: center 76%; background-image: linear-gradient(180deg,rgba(247,230,205,.63),rgba(247,230,205,.62) 55%,rgba(54,33,19,.1) 100%), url('sunrise.webp'); }
+  main { padding-bottom: 6rem; }
+}
+@media (max-height: 650px) and (max-width: 600px) {
+  main { padding-top: 2rem; padding-bottom: 5rem; }
+  .cross { margin-bottom: 1.5rem; height: 2.5rem; width: 1.75rem; }
+}
