@@ -109,3 +109,16 @@ button:focus-visible { outline: 3px solid #302217; outline-offset: 4px; }
   main { padding-top: 2rem; padding-bottom: 5rem; }
   .cross { margin-bottom: 1.5rem; height: 2.5rem; width: 1.75rem; }
 }
+
+/* Only unusually long passages use this slightly brighter scenery layer.
+   Keep the text at a legible size and let the page scroll naturally. */
+body.extended-reading .scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(249, 231, 206, .57);
+}
+body.extended-reading footer {
+  color: #302217;
+  text-shadow: 0 1px 5px #fcead1, 0 1px 9px #fcead1;
+}
